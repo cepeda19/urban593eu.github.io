@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>urban593eu | Personalización Total Madrid</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --naranja-claro: #ffe0b2;
+            --naranja-fuerte: #f39c12;
+            --negro: #1a1a1a;
+            --blanco: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        
+        body { background-color: var(--naranja-claro); color: var(--negro); }
+
+        header { background: var(--blanco); padding: 20px; border-bottom: 3px solid var(--naranja-fuerte); text-align: center; }
+        header h2 { text-transform: uppercase; letter-spacing: 2px; color: var(--negro); font-weight: 800; }
+
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('WhatsApp%20Image%202026-03-15%20at%2018.57.19.jpeg'); 
+            height: 350px; background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; padding: 20px;
+        }
+        
+        .btn-container { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .btn { padding: 12px 20px; border-radius: 8px; font-weight: bold; text-decoration: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .btn-subir { background: var(--naranja-fuerte); color: var(--negro); }
+        .btn-ver { background: var(--blanco); color: var(--negro); }
+
+        #menuSocial { display: none; margin-top: 20px; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .social-link { padding: 10px 15px; border-radius: 5px; color: white; text-decoration: none; font-size: 0.9rem; font-weight: bold; }
+        .fb { background: #1877F2; } .ig { background: #E4405F; } .tk { background: #000; border: 1px solid white; }
+
+        .section { max-width: 1200px; margin: 40px auto; padding: 0 20px; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card { background: var(--blanco); border-radius: 15px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+        
+        .img-wrapper { width: 100%; height: 280px; overflow: hidden; border-radius: 10px; margin-bottom: 15px; background: #f9f9f9; display: flex; align-items: center; justify-content: center; border: 1px solid #eee; }
+        .img-wrapper img { max-width: 100%; max-height: 100%; object-fit: cover; }
+        .img-fit-contain img { object-fit: contain; padding: 10px; }
+
+        .precio { font-size: 1.5rem; font-weight: bold; color: var(--naranja-fuerte); margin-bottom: 15px; display: block; }
+        .btn-info { background: var(--negro); color: white; width: 100%; padding: 10px; border-radius: 5px; border: none; cursor: pointer; font-weight: bold; margin-top: auto; }
+
+        footer { background: var(--negro); color: white; padding: 30px; text-align: center; margin-top: 40px; }
+
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; }
+        .modal-content { background: var(--blanco); padding: 30px; border-radius: 15px; max-width: 400px; width: 90%; position: relative; border-top: 8px solid var(--naranja-fuerte); }
+        .close { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>urban593eu</h2>
+</header>
+
+<section class="hero">
+    <h1 style="font-size: 2.8rem; text-transform: uppercase; color: var(--naranja-fuerte);">Personalización Total</h1>
+    <p>Estampado y Sublimación Premium en Madrid</p>
+    
+    <div class="btn-container">
+        <a href="https://wa.me/34640905144" class="btn btn-subir"><i class="fas fa-upload"></i> SUBIR DISEÑO</a>
+        <button onclick="toggleRedes()" class="btn btn-ver"><i class="fas fa-camera"></i> VER TRABAJOS</button>
+    </div>
+
+    <div id="menuSocial">
+        <a href="https://facebook.com/UE urbana" target="_blank" class="social-link fb">Facebook</a>
+        <a href="https://instagram.com/urban593eu" target="_blank" class="social-link ig">Instagram</a>
+        <a href="https://tiktok.com/@urban593eu" target="_blank" class="social-link tk">TikTok</a>
+    </div>
+</section>
+
+<section class="section">
+    <h2 style="margin-bottom: 30px; text-transform: uppercase;">Catálogo de Productos</h2>
+    <div class="grid">
+        <div class="card">
+            <div class="img-wrapper img-fit-contain">
+                <img src="WhatsApp%20Image%202026-03-20%20at%2020.37.20.jpeg" alt="Sudadera Ecuador">
+            </div>
+            <h3>Sudaderas</h3>
+            <span class="precio">Desde 35€</span>
+            <button class="btn-info" onclick="abrir('mSuda')">DETALLES</button>
+        </div>
+        
+        <div class="card">
+            <div class="img-wrapper img-fit-contain">
+                <img src="WhatsApp%20Image%202026-03-20%20at%2020.38.39%20(1).jpeg" alt="Taza Personalizada">
+            </div>
+            <h3>Tazas</h3>
+            <span class="precio">8€</span>
+            <button class="btn-info" onclick="abrir('mTaza')">DETALLES</button>
+        </div>
+
+        <div class="card">
+            <div class="img-wrapper img-fit-contain">
+                <img src="WhatsApp%20Image%202026-03-20%20at%2020.38.01.jpeg" alt="Cojín Personalizado">
+            </div>
+            <h3>Cojines</h3>
+            <span class="precio">20€</span>
+            <button class="btn-info" onclick="abrir('mCojin')">DETALLES</button>
+        </div>
+
+        <div class="card">
+            <div class="img-wrapper img-fit-contain">
+                <img src="WhatsApp%20Image%202026-03-20%20at%2020.39.03.jpeg" alt="Vasos Personalizados">
+            </div>
+            <h3>Vasos</h3>
+            <span class="precio">14€</span>
+            <button class="btn-info" onclick="abrir('mVaso')">DETALLES</button>
+        </div>
+
+        <div class="card">
+            <div class="img-wrapper img-fit-contain">
+                <img src="IMG-20260320-WA0010.jpg" alt="Termo Dragon Ball Z">
+            </div>
+            <h3>Termos y Botellas</h3>
+            <span class="precio">Desde 12€ hasta 18€</span>
+            <button class="btn-info" onclick="abrir('mTermo')">DETALLES</button>
+        </div>
+    </div>
+</section>
+
+<div id="mSuda" class="modal"><div class="modal-content"><span class="close" onclick="cerrar('mSuda')">&times;</span><h3>Sudaderas</h3><p>Personalización de alta calidad. Disponibles en varios colores y tallas.</p></div></div>
+<div id="mTaza" class="modal"><div class="modal-content"><span class="close" onclick="cerrar('mTaza')">&times;</span><h3>Tazas</h3><p>Tazas de cerámica resistentes al microondas y lavavajillas.</p></div></div>
+<div id="mCojin" class="modal"><div class="modal-content"><span class="close" onclick="cerrar('mCojin')">&times;</span><h3>Cojines</h3><p>Cojines suaves con impresión full color para regalos especiales.</p></div></div>
+<div id="mVaso" class="modal"><div class="modal-content"><span class="close" onclick="cerrar('mVaso')">&times;</span><h3>Vasos</h3><p>Precio: 14€. Vasos personalizados con tu diseño.</p></div></div>
+<div id="mTermo" class="modal"><div class="modal-content"><span class="close" onclick="cerrar('mTermo')">&times;</span><h3>Termos</h3><p>Botellas de aluminio con diseños exclusivos. El precio varía según el tamaño.</p></div></div>
+
+<footer>
+    <p>Calle Jacobina 70 Bajo, Madrid | 640905144</p>
+    <p>urban593eu &copy; 2026</p>
+</footer>
+
+<script>
+    function toggleRedes() {
+        var m = document.getElementById("menuSocial");
+        m.style.display = (m.style.display === "flex") ? "none" : "flex";
+    }
+    function abrir(id) { document.getElementById(id).style.display = "flex"; }
+    function cerrar(id) { document.getElementById(id).style.display = "none"; }
+</script>
+
+</body>
+</html>
